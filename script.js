@@ -50,10 +50,10 @@
     const personalLogo = svgElement("image", {
       class: "hub-logo",
       href: "assets/yowcry.png",
-      x: center.x - 37,
-      y: center.y - 37,
-      width: 74,
-      height: 74,
+      x: center.x - 26.5,
+      y: center.y - 26.5,
+      width: 53,
+      height: 53,
       preserveAspectRatio: "xMidYMid meet",
       role: "img",
       "aria-label": "W slash B personal logo"
@@ -71,8 +71,8 @@
         "data-category": platform.category,
         "aria-label": `Show ${platform.name} responsibilities`
       });
-      group.append(svgElement("circle", { class: "node-ring", cx: point.x, cy: point.y, r: 42, fill: "none", stroke: color, "stroke-width": 1.5 }));
-      group.append(svgElement("circle", { class: "node-disc", cx: point.x, cy: point.y, r: 31, fill: "#25292d", stroke: color, "stroke-width": 1.5 }));
+      group.append(svgElement("circle", { class: "node-ring", cx: point.x, cy: point.y, r: 42, fill: "none", stroke: "#c9f06b", "stroke-width": 1.5 }));
+      group.append(svgElement("circle", { class: "node-disc", cx: point.x, cy: point.y, r: 31, fill: "#25292d", stroke: "#f4f3ef", "stroke-width": 1.5 }));
       const logoSize = platform.logo === "cloudflare.png"
         ? { x: point.x - 27, y: point.y - 14, width: 54, height: 28 }
         : platform.logo === "githubs.png"
