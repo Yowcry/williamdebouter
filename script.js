@@ -4,22 +4,22 @@
 
   const categories = {
     cloud: { label: "Cloud & infrastructure", color: "#c9f06b" },
-    microsoft: { label: "Microsoft & security", color: "#9cb6ff" },
-    collaboration: { label: "Collaboration", color: "#d5a8ff" },
-    network: { label: "Network & devices", color: "#ffbd83" }
+    microsoft: { label: "Microsoft & security", color: "#c9f06b" },
+    collaboration: { label: "Collaboration", color: "#c9f06b" },
+    network: { label: "Network & devices", color: "#c9f06b" }
   };
 
   // Platform names and responsibilities are based on the supplied portfolio.
   const platforms = [
-    { name: "AWS", code: "AWS", category: "cloud", type: "Infrastructure & automation", tasks: ["IAM user management", "EC2 setup & security", "VPC security groups & Elastic IPs", "S3 & FTP access", "EventBridge schedules", "Lambda automation", "Amplify with GitHub auto-deploy", "Route 53 to Cloudflare DNS", "WorkSpaces", "CloudWatch monitoring", "CloudTrail activity tracking"] },
-    { name: "Cloudflare", code: "CF", category: "cloud", type: "DNS & web delivery", tasks: ["User access", "DNS & nameservers", "SSL/TLS and TLS upgrades", "Automatic HTTPS redirect", "Workers & Pages with GitHub", "DNS export for cleanup & migration"] },
-    { name: "GitHub", code: "GH", category: "cloud", type: "Source control", tasks: ["Create, update & delete repositories", "Visibility changes", "Migrate between organisations & teams", "Per-repository access for outside collaborators"] },
-    { name: "Microsoft 365", code: "M365", category: "microsoft", type: "Identity, mail & devices", tasks: ["Users, access & licenses", "Domain setup", "Exchange mailboxes & distribution lists", "Email trace", "SharePoint permissions & storage cleanup", "Teams access controls", "Domain allow/block lists", "Defender email filtering & anti-malware", "Entra ID users & MFA", "Intune BitLocker recovery", "Device-limit cleanup"] },
-    { name: "Cortex XDR", code: "XDR", category: "microsoft", type: "Palo Alto endpoint security", tasks: ["Scan devices for threats", "Apply updates", "Isolate or remove malware via Endpoint Manager"] },
-    { name: "Atlassian", code: "ATL", category: "collaboration", type: "Jira, Confluence & Opsgenie", tasks: ["User & access management", "Board & space customisation", "Jira automation", "Bulk changes", "Team- & company-managed boards", "Ticket migration between projects", "Confluence space structure"] },
-    { name: "Monday.com", code: "MON", category: "collaboration", type: "Work management", tasks: ["Permissions per workspace & board", "Jira to Monday ticket sync via Jira automation", "Office 365 SSO", "Authentication controls", "IP restrictions"] },
-    { name: "Cisco", code: "CSC", category: "network", type: "Switches & access points", tasks: ["Firmware updates", "Switch port configuration", "Static IPs & DHCP reservations", "Switch health monitoring", "Access point performance tracking"] },
-    { name: "TeamViewer", code: "TV", category: "network", type: "Remote support", tasks: ["Premium licenses via Management Console", "User groups", "Fixing remote-work issues"] }
+    { name: "AWS", code: "AWS", logo: "aws.png", category: "cloud", type: "Infrastructure & automation", tasks: ["IAM user management", "EC2 setup & security", "VPC security groups & Elastic IPs", "S3 & FTP access", "EventBridge schedules", "Lambda automation", "Amplify with GitHub auto-deploy", "Route 53 to Cloudflare DNS", "WorkSpaces", "CloudWatch monitoring", "CloudTrail activity tracking"] },
+    { name: "Cloudflare", code: "CF", logo: "cloudflare.png", category: "cloud", type: "DNS & web delivery", tasks: ["User access", "DNS & nameservers", "SSL/TLS and TLS upgrades", "Automatic HTTPS redirect", "Workers & Pages with GitHub", "DNS export for cleanup & migration"] },
+    { name: "GitHub", code: "GH", logo: "githubs.png", category: "cloud", type: "Source control", tasks: ["Create, update & delete repositories", "Visibility changes", "Migrate between organisations & teams", "Per-repository access for outside collaborators"] },
+    { name: "Microsoft 365", code: "M365", logo: "microsoft.png", category: "microsoft", type: "Identity, mail & devices", tasks: ["Users, access & licenses", "Domain setup", "Exchange mailboxes & distribution lists", "Email trace", "SharePoint permissions & storage cleanup", "Teams access controls", "Domain allow/block lists", "Defender email filtering & anti-malware", "Entra ID users & MFA", "Intune BitLocker recovery", "Device-limit cleanup"] },
+    { name: "Cortex XDR", code: "XDR", logo: "paloalto.png", category: "microsoft", type: "Palo Alto endpoint security", tasks: ["Scan devices for threats", "Apply updates", "Isolate or remove malware via Endpoint Manager"] },
+    { name: "Atlassian", code: "ATL", logo: "atlassian.png", category: "collaboration", type: "Jira, Confluence & Opsgenie", tasks: ["User & access management", "Board & space customisation", "Jira automation", "Bulk changes", "Team- & company-managed boards", "Ticket migration between projects", "Confluence space structure"] },
+    { name: "Monday.com", code: "MON", logo: "monday.png", category: "collaboration", type: "Work management", tasks: ["Permissions per workspace & board", "Jira to Monday ticket sync via Jira automation", "Office 365 SSO", "Authentication controls", "IP restrictions"] },
+    { name: "Cisco", code: "CSC", logo: "cisco.png", category: "network", type: "Switches & access points", tasks: ["Firmware updates", "Switch port configuration", "Static IPs & DHCP reservations", "Switch health monitoring", "Access point performance tracking"] },
+    { name: "TeamViewer", code: "TV", logo: "teamviewer.png", category: "network", type: "Remote support", tasks: ["Premium licenses via Management Console", "User groups", "Fixing remote-work issues"] }
   ];
 
   const map = document.querySelector("#systems-map");
@@ -47,7 +47,18 @@
       map.append(svgElement("line", { class: "wire", x1: center.x, y1: center.y, x2: point.x, y2: point.y }));
     });
     map.append(svgElement("circle", { class: "hub", cx: center.x, cy: center.y, r: 49 }));
-    map.append(svgElement("text", { class: "hubt", x: center.x, y: center.y + 8 }, "W/B"));
+    const personalLogo = svgElement("image", {
+      class: "hub-logo",
+      href: "assets/yowcry.png",
+      x: center.x - 37,
+      y: center.y - 37,
+      width: 74,
+      height: 74,
+      preserveAspectRatio: "xMidYMid meet",
+      role: "img",
+      "aria-label": "W slash B personal logo"
+    });
+    map.append(personalLogo);
 
     platforms.forEach((platform, index) => {
       const point = positions[index];
@@ -62,7 +73,21 @@
       });
       group.append(svgElement("circle", { class: "node-ring", cx: point.x, cy: point.y, r: 42, fill: "none", stroke: color, "stroke-width": 1.5 }));
       group.append(svgElement("circle", { class: "node-disc", cx: point.x, cy: point.y, r: 31, fill: "#25292d", stroke: color, "stroke-width": 1.5 }));
-      group.append(svgElement("text", { class: "node-code", x: point.x, y: point.y + 4, fill: color }, platform.code));
+      const logoSize = platform.logo === "cloudflare.png"
+        ? { x: point.x - 27, y: point.y - 14, width: 54, height: 28 }
+        : platform.logo === "githubs.png"
+          ? { x: point.x - 21, y: point.y - 24, width: 42, height: 48 }
+          : { x: point.x - 25, y: point.y - 22, width: 50, height: 44 };
+      group.append(svgElement("image", {
+        class: "node-logo",
+        href: `assets/${platform.logo}`,
+        x: logoSize.x,
+        y: logoSize.y,
+        width: logoSize.width,
+        height: logoSize.height,
+        preserveAspectRatio: "xMidYMid meet",
+        "aria-hidden": "true"
+      }));
       group.append(svgElement("text", { class: "node-label", x: point.x, y: point.y + 57 }, platform.name));
       group.addEventListener("click", () => selectPlatform(index));
       group.addEventListener("keydown", (event) => {

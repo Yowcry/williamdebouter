@@ -19,13 +19,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.65; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible, summary:focus-visible, .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.node:focus { outline: none; }
+.node:focus-visible .node-ring { opacity: 1; }
 .skip-link { position: absolute; z-index: 20; top: 1rem; left: 1rem; padding: .7rem 1rem; background: var(--accent); color: #111; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 .site-shell { width: min(1440px, 100% - 9vw); margin-inline: auto; }
 .site-header { min-height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
-.brand, .footer-wordmark { font: 700 1.45rem/1 var(--font-display); letter-spacing: -.09em; text-decoration: none; }
-.brand span, .footer-wordmark span { color: var(--accent); padding-inline: .08em; }
+.brand, .footer-wordmark { display: inline-flex; align-items: center; justify-content: flex-start; text-decoration: none; }
+.brand img { display: block; width: 53px; height: 53px; object-fit: contain; }
+.footer-wordmark img { display: block; width: 37px; height: 37px; object-fit: contain; }
 .main-nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); }
 .main-nav a, .footer-links a { text-decoration: none; color: #c7c8ca; font-size: .88rem; transition: color .2s ease; }
 .main-nav a:hover, .footer-links a:hover { color: var(--accent); }
@@ -74,6 +77,8 @@ h1 { max-width: 900px; margin-bottom: 2.8rem; font-size: clamp(4rem, 8.8vw, 8.8r
 @keyframes dash { to { stroke-dashoffset: -220; } }
 .hub { fill: var(--surface-raised); stroke: var(--accent); stroke-width: 1.5; }
 .hubt { fill: var(--ink); font: 700 22px var(--font-display); text-anchor: middle; }
+.hub-logo { pointer-events: none; }
+.node-logo { pointer-events: none; filter: drop-shadow(0 1px 2px #0005); }
 .node { cursor: pointer; transition: opacity .2s; }
 .node .node-disc { transition: transform .2s ease, stroke .2s ease; transform-box: fill-box; transform-origin: center; }
 .node:hover .node-disc, .node.selected .node-disc { transform: scale(1.1); stroke: var(--accent); }
