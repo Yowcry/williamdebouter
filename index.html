@@ -16,14 +16,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="William de Bouter home">
+      <a class="brand" href="/williamdebouter/" aria-label="William de Bouter home">
         <img src="assets/yowcry-header-small.png" alt="Yowcry logo">
         <span class="brand-name">William de Bouter</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#systems">Expertise</a>
-        <a href="#platforms">Platforms</a>
+        <a href="/williamdebouter/about">About</a>
+        <a href="/williamdebouter/systems">Expertise</a>
+        <a href="/williamdebouter/platforms">Platforms</a>
       </nav>
     </header>
 
@@ -114,5 +114,60 @@
       </nav>
     </footer>
   </div>
+
+  <script>
+    (() => {
+      const basePath = "/williamdebouter";
+      const routes = { about: "about", systems: "systems", platforms: "platforms" };
+
+      function scrollToSection(id, smooth = true) {
+        const section = document.getElementById(id);
+        if (section) section.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      }
+
+      function sectionFromPath(path) {
+        const slug = path.replace(/\/+$/, "").split("/").pop();
+        return Object.prototype.hasOwnProperty.call(routes, slug) ? routes[slug] : "top";
+      }
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest(".main-nav a, .brand");
+        if (!link) return;
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        const slug = url.pathname.replace(/\/+$/, "").split("/").pop();
+        const id = routes[slug] || "top";
+        event.preventDefault();
+        const isLocalPreview =
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.protocol === "file:";
+
+        // Live Server cannot serve virtual clean routes, so only scroll locally.
+        // On GitHub Pages, update the address bar without a full page reload.
+        if (!isLocalPreview) {
+          const path = id === "top" ? basePath + "/" : basePath + "/" + id;
+          history.pushState({}, "", path);
+        }
+        scrollToSection(id);
+      });
+
+      window.addEventListener("popstate", () => {
+        scrollToSection(sectionFromPath(window.location.pathname), false);
+      });
+
+      const isLocalPreview =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.protocol === "file:";
+
+      if (!isLocalPreview) {
+        const path = window.location.pathname;
+        if (path.startsWith(basePath)) {
+          scrollToSection(sectionFromPath(path), false);
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
