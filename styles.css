@@ -55,7 +55,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   transition: color .2s ease;
 }
 .brand:hover .brand-name { color: var(--accent); }
-.brand img { display: block; width: 53px; height: 53px; object-fit: contain; }
+.brand img {
+  display: block;
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+  transition: filter .2s ease;
+}
+.brand:hover img {
+  filter: brightness(0) saturate(100%) invert(87%) sepia(39%)
+    saturate(650%) hue-rotate(27deg) brightness(103%) contrast(91%);
+}
 .footer-wordmark img { display: block; width: 37px; height: 37px; object-fit: contain; }
 .main-nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); }
 .main-nav a, .footer-links a { text-decoration: none; color: #c7c8ca; font-size: .88rem; transition: color .2s ease; }
