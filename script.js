@@ -1,3 +1,4 @@
+
 /* William de Bouter — portfolio interactions */
 (() => {
   "use strict";
@@ -46,7 +47,9 @@
     positions.forEach((point) => {
       map.append(svgElement("line", { class: "wire", x1: center.x, y1: center.y, x2: point.x, y2: point.y }));
     });
+
     map.append(svgElement("circle", { class: "hub", cx: center.x, cy: center.y, r: 49 }));
+
     const personalLogo = svgElement("image", {
       class: "hub-logo",
       href: "assets/yowcry.png",
@@ -63,6 +66,7 @@
     platforms.forEach((platform, index) => {
       const point = positions[index];
       const color = categories[platform.category].color;
+
       const group = svgElement("g", {
         class: "node",
         tabindex: "0",
@@ -71,13 +75,33 @@
         "data-category": platform.category,
         "aria-label": `Show ${platform.name} responsibilities`
       });
-      group.append(svgElement("circle", { class: "node-ring", cx: point.x, cy: point.y, r: 42, fill: "none", stroke: "#c9f06b", "stroke-width": 1.5 }));
-      group.append(svgElement("circle", { class: "node-disc", cx: point.x, cy: point.y, r: 31, fill: "#25292d", stroke: "#f4f3ef", "stroke-width": 1.5 }));
+
+      group.append(svgElement("circle", {
+        class: "node-ring",
+        cx: point.x,
+        cy: point.y,
+        r: 42,
+        fill: "none",
+        stroke: "#c9f06b",
+        "stroke-width": 1.5
+      }));
+
+      group.append(svgElement("circle", {
+        class: "node-disc",
+        cx: point.x,
+        cy: point.y,
+        r: 31,
+        fill: "#25292d",
+        stroke: "#f4f3ef",
+        "stroke-width": 1.5
+      }));
+
       const logoSize = platform.logo === "cloudflare.png"
         ? { x: point.x - 27, y: point.y - 14, width: 54, height: 28 }
         : platform.logo === "githubs.png"
           ? { x: point.x - 21, y: point.y - 24, width: 42, height: 48 }
           : { x: point.x - 25, y: point.y - 22, width: 50, height: 44 };
+
       group.append(svgElement("image", {
         class: "node-logo",
         href: `assets/${platform.logo}`,
@@ -88,14 +112,22 @@
         preserveAspectRatio: "xMidYMid meet",
         "aria-hidden": "true"
       }));
-      group.append(svgElement("text", { class: "node-label", x: point.x, y: point.y + 57 }, platform.name));
+
+      group.append(svgElement("text", {
+        class: "node-label",
+        x: point.x,
+        y: point.y + 57
+      }, platform.name));
+
       group.addEventListener("click", () => selectPlatform(index));
+
       group.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           selectPlatform(index);
         }
       });
+
       map.append(group);
     });
   }
@@ -103,17 +135,20 @@
   function renderTags(tasks) {
     const tags = document.createElement("ul");
     tags.className = "tags";
+
     tasks.forEach((task) => {
       const item = document.createElement("li");
       item.textContent = task;
       tags.append(item);
     });
+
     return tags;
   }
 
   function selectPlatform(index) {
     const platform = platforms[index];
     if (!platform) return;
+
     map.querySelectorAll(".node").forEach((node, nodeIndex) => {
       const selected = nodeIndex === index;
       node.classList.toggle("selected", selected);
@@ -121,11 +156,14 @@
     });
 
     detail.replaceChildren();
+
     const title = document.createElement("h3");
     title.textContent = platform.name;
+
     const type = document.createElement("p");
     type.className = "detail-type";
     type.textContent = platform.type;
+
     detail.append(title, type, renderTags(platform.tasks));
   }
 
@@ -134,19 +172,29 @@
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-pressed", "false");
+
       const dot = document.createElement("i");
       dot.style.setProperty("--dot", category.color);
+
       const label = document.createElement("span");
       label.textContent = category.label;
+
       button.append(dot, label);
+
       button.addEventListener("click", () => {
         const activate = button.getAttribute("aria-pressed") !== "true";
-        legend.querySelectorAll("button").forEach((item) => item.setAttribute("aria-pressed", "false"));
+
+        legend.querySelectorAll("button").forEach((item) => {
+          item.setAttribute("aria-pressed", "false");
+        });
+
         button.setAttribute("aria-pressed", String(activate));
+
         map.querySelectorAll(".node").forEach((node) => {
           node.classList.toggle("dim", activate && node.dataset.category !== key);
         });
       });
+
       legend.append(button);
     });
   }
@@ -155,26 +203,34 @@
     platforms.forEach((platform, index) => {
       const item = document.createElement("details");
       item.className = "platform-item";
+
       const summary = document.createElement("summary");
+
       const number = document.createElement("span");
       number.className = "platform-number";
       number.textContent = `(${String(index + 1).padStart(2, "0")})`;
+
       const name = document.createElement("span");
       name.className = "platform-name";
       name.textContent = platform.name;
+
       const category = document.createElement("span");
       category.className = "platform-category";
       category.textContent = categories[platform.category].label;
+
       const toggle = document.createElement("span");
       toggle.className = "platform-toggle";
       toggle.setAttribute("aria-hidden", "true");
       toggle.textContent = "+";
+
       summary.append(number, name, category, toggle);
 
       const content = document.createElement("div");
       content.className = "platform-details";
+
       const type = document.createElement("p");
       type.textContent = platform.type;
+
       content.append(type, renderTags(platform.tasks));
       item.append(summary, content);
       list.append(item);
@@ -185,5 +241,6 @@
   renderLegend();
   renderPlatformList();
   selectPlatform(3);
+
   document.querySelector("#year").textContent = new Date().getFullYear();
 })();
