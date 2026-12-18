@@ -664,9 +664,9 @@ h1 { max-width: 900px; margin-bottom: 2.8rem; font-size: clamp(4rem, 8.8vw, 8.8r
   .brand-name { font-size: .86rem; }
 }
 
-/* Platform circles turn green only while hovered or keyboard-focused. */
+/* Keep the selected platform circle green after it is clicked. */
 .node.selected .node-disc {
-  stroke: var(--ink);
+  stroke: var(--accent);
 }
 
 .node:hover .node-disc,
@@ -821,3 +821,18 @@ h1 { max-width: 900px; margin-bottom: 2.8rem; font-size: clamp(4rem, 8.8vw, 8.8r
     white-space: nowrap;
   }
 }
+
+
+/* Hero identity colors matched to the supplied reference. */
+.hero .hero-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .55rem;
+  row-gap: .15rem;
+  color: #f4f3ef;
+}
+.hero .hero-name { color: #f4f3ef; }
+.hero .hero-separator,
+.hero .hero-role { color: #9a9da3; }
+.hero .eyebrow-location { color: #62666b; }
