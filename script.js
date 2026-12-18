@@ -242,5 +242,25 @@
   renderPlatformList();
   selectPlatform(3);
 
-  document.querySelector("#year").textContent = new Date().getFullYear();
+  const year = document.querySelector("#year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
+
+
+/* Floating scroll-to-top control. */
+(() => {
+  const button = document.querySelector("#back-to-top");
+  if (!button) return;
+
+  const updateVisibility = () => {
+    button.classList.toggle("is-visible", window.scrollY > 320);
+  };
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+
+  button.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
 })();

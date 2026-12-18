@@ -547,3 +547,277 @@ h1 { max-width: 900px; margin-bottom: 2.8rem; font-size: clamp(4rem, 8.8vw, 8.8r
     gap: .6rem;
   }
 }
+
+
+/* Final spacing and copy alignment: consistent right column on desktop,
+   consistent left edge when the layout stacks on smaller screens. */
+@media (min-width: 901px) {
+  .about-content,
+  .systems-section .section-heading,
+  .platforms-section .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .about-copy,
+  .systems-section .section-summary,
+  .platforms-section .section-summary {
+    width: 100%;
+    max-width: 470px;
+    justify-self: end;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* Remove the oversized blank area before the contact panel.
+   The section divider replaces that empty space. */
+.platforms-section {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-section {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .about-content,
+  .systems-section .section-heading,
+  .platforms-section .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .about-copy,
+  .systems-section .section-summary,
+  .platforms-section .section-summary {
+    width: 100%;
+    max-width: 620px;
+    justify-self: start;
+    align-self: start;
+    margin: 0;
+  }
+
+  .platforms-section {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .platforms-section {
+    padding-bottom: 1.5rem;
+  }
+}
+
+
+/* Header: restore the Yowcry logo and keep the name as plain white text. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .85rem;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  appearance: none;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+  transition: filter .2s ease;
+}
+
+.brand-name,
+.brand:hover .brand-name,
+.brand:focus .brand-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.brand:hover img {
+  filter: brightness(0) saturate(100%) invert(87%) sepia(39%)
+    saturate(650%) hue-rotate(27deg) brightness(103%) contrast(91%);
+}
+
+@media (max-width: 600px) {
+  .brand { gap: .55rem; }
+  .brand img { width: 43px; height: 43px; }
+  .brand-name { font-size: .86rem; }
+}
+
+/* Platform circles turn green only while hovered or keyboard-focused. */
+.node.selected .node-disc {
+  stroke: var(--ink);
+}
+
+.node:hover .node-disc,
+.node:focus-visible .node-disc {
+  stroke: var(--accent);
+}
+
+/* Floating back-to-top button, shown after scrolling down. */
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 150;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #111214;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease, background .2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #d9ff87;
+  transform: translateY(-3px);
+}
+
+.back-to-top svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+  .back-to-top {
+    width: 2.9rem;
+    height: 2.9rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
+
+/* Header brand: plain white wordmark, never button-like or green on hover. */
+.site-header .brand,
+.site-header .brand:hover,
+.site-header .brand:focus,
+.site-header .brand:focus-visible {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-header .brand img,
+.site-header .brand:hover img,
+.site-header .brand:focus img {
+  filter: brightness(0) invert(1);
+  transition: none;
+}
+
+.site-header .brand .brand-name,
+.site-header .brand:hover .brand-name,
+.site-header .brand:focus .brand-name {
+  color: #fff;
+  transition: none;
+}
+
+/* Mobile header: keep the brand on row one and show every nav link on row two. */
+@media (max-width: 600px) {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    padding: .65rem 0 .75rem;
+    row-gap: .55rem;
+  }
+
+  .site-header .brand {
+    display: inline-flex;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: .55rem;
+  }
+
+  .site-header .brand img {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-header .brand .brand-name {
+    font-size: .86rem;
+    white-space: nowrap;
+  }
+
+  .site-header .main-nav {
+    display: flex !important;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  .site-header .main-nav a,
+  .site-header .main-nav a:nth-child(2),
+  .site-header .main-nav a:nth-child(3) {
+    display: inline-flex !important;
+    flex: 0 1 auto;
+    visibility: visible !important;
+    padding: .25rem 0;
+    font-size: .75rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+}

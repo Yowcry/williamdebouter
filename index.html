@@ -16,10 +16,10 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="/williamdebouter/" aria-label="William de Bouter home">
+      <div class="brand">
         <img src="assets/yowcry-header-small.png" alt="Yowcry logo">
         <span class="brand-name">William de Bouter</span>
-      </a>
+      </div>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="/williamdebouter/about">About</a>
         <a href="/williamdebouter/systems">Expertise</a>
@@ -111,6 +111,12 @@
     </footer>
   </div>
 
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+    </svg>
+  </button>
+
   <script>
     (() => {
       const basePath = "/williamdebouter";
@@ -127,7 +133,7 @@
       }
 
       document.addEventListener("click", (event) => {
-        const link = event.target.closest(".main-nav a, .brand");
+        const link = event.target.closest(".main-nav a");
         if (!link) return;
         const url = new URL(link.href, window.location.href);
         if (url.origin !== window.location.origin) return;
